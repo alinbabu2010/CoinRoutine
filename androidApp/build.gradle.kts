@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.compose.com.compose.coinroutine"
+    namespace = "com.compose.coinroutine"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {

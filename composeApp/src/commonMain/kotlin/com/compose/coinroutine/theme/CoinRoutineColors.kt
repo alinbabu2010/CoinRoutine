@@ -7,23 +7,23 @@ import androidx.compose.ui.graphics.Color
 @Immutable
 data class CoinRoutineColorPalette(
     val profitGreen: Color = Color.Unspecified,
-    val lostRed: Color = Color.Unspecified
+    val lossRed: Color = Color.Unspecified
 )
 
 internal val ProfitGreenLight = Color(0xFF4CAF50)
-internal val LostRedLight = Color(0xFFF44336)
+internal val LossRedLight = Color(0xFFF44336)
 
 internal val ProfitGreenDark = Color(0xFF81C784)
-internal val LostRedDark = Color(0xFFE57373)
+internal val LossRedDark = Color(0xFFE57373)
 
 val LightCoinRoutineColorPalette = CoinRoutineColorPalette(
     profitGreen = ProfitGreenLight,
-    lostRed = LostRedLight
+    lossRed = LossRedLight
 )
 
 val DarkCoinRoutineColorPalette = CoinRoutineColorPalette(
     profitGreen = ProfitGreenDark,
-    lostRed = LostRedDark
+    lossRed = LossRedDark
 )
 
 val LocalCoinRoutineColorPalette = compositionLocalOf {

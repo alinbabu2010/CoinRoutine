@@ -16,6 +16,13 @@ sealed interface Result<out D, out E : Error> {
                 action(error)
             }
         }
+
+        inline fun <T, E : Error, R> Result<T, E>.map(map: (T) -> R): Result<R, E> {
+            return when (this) {
+                is Failure -> Failure(error)
+                is Success -> Success(map(data))
+            }
+        }
     }
 }
 

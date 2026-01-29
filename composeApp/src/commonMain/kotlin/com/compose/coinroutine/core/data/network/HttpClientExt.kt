@@ -11,11 +11,11 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.SerializationException
 
 suspend inline fun <reified T> safeApiCall(
-    crossinline apiCall: suspend () -> T
+    crossinline apiCall: suspend () -> HttpResponse
 ): Result<T, DataError.Remote> {
     return try {
         val response = apiCall()
-        Result.Success(response)
+        responseToResult(response)
     } catch (e: Exception) {
         currentCoroutineContext().ensureActive()
         when (e) {

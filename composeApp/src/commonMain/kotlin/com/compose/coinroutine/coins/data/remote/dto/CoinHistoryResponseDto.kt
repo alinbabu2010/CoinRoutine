@@ -17,5 +17,5 @@ data class CoinHistoryData(
 @Serializable
 data class CoinPriceDto(
     val price: String,
-    val timestamp: Int
+    val timestamp: Long
 )

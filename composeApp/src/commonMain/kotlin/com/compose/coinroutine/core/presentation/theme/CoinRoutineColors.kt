@@ -1,4 +1,4 @@
-package com.compose.coinroutine.theme
+package com.compose.coinroutine.core.presentation.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf

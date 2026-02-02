@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CoinHistoryResponseDto(
-    val coinHistoryData: CoinHistoryData,
+    val data: CoinHistoryData,
     val status: String
 )
 

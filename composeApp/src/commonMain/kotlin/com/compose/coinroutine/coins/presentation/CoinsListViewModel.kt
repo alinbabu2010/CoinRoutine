@@ -1,0 +1,58 @@
+package com.compose.coinroutine.coins.presentation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.compose.coinroutine.coins.domain.model.CoinModel
+import com.compose.coinroutine.coins.domain.usecase.GetCoinsListUseCase
+import com.compose.coinroutine.core.domain.Result
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+
+
+class CoinsListViewModel(
+    private val getCoinsListUseCase: GetCoinsListUseCase
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(CoinsUiState())
+    val uiState = _uiState
+        .onStart { getAllCoins() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = CoinsUiState()
+        )
+
+    private suspend fun getAllCoins() {
+        when (val response = getCoinsListUseCase()) {
+            is Result.Success -> {
+                _uiState.update {
+                    val coins = response.data.map { it.toCoinUiModel() }
+                    it.copy(coins = coins, error = null)
+                }
+            }
+
+            is Result.Failure -> {
+                _uiState.update {
+                    it.copy(
+                        coins = emptyList(),
+                        error = null //TODO: response.error.getStringResource()
+                    )
+                }
+            }
+        }
+    }
+
+    private fun CoinModel.toCoinUiModel() = CoinUiModel(
+        id = this.coin.id,
+        name = this.coin.name,
+        symbol = this.coin.symbol,
+        iconUrl = this.coin.iconUrl,
+        formattedPrice = this.price,
+        formattedChange = this.change,
+        isPositive = this.change.toDouble() >= 0
+    )
+
+}

@@ -1,0 +1,36 @@
+package com.compose.coinroutine.di
+
+import com.compose.coinroutine.coins.data.repository.CoinRemoteDataRepository
+import com.compose.coinroutine.coins.domain.repository.CoinRepository
+import com.compose.coinroutine.coins.domain.usecase.GetCoinDetailUseCase
+import com.compose.coinroutine.coins.domain.usecase.GetCoinsListUseCase
+import com.compose.coinroutine.coins.presentation.CoinsListViewModel
+import com.compose.coinroutine.core.data.network.HttpClientFactory
+import io.ktor.client.HttpClient
+import org.koin.core.context.startKoin
+import org.koin.core.module.Module
+import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModel
+
+import org.koin.dsl.KoinAppDeclaration
+import org.koin.dsl.bind
+import org.koin.dsl.module
+
+fun initKoin(config: KoinAppDeclaration? = null) = startKoin {
+    config?.invoke(this)
+    modules(sharedModule, platformModule)
+}
+
+expect val platformModule: Module
+
+val sharedModule = module {
+
+    single<HttpClient> { HttpClientFactory.create(get()) }
+
+    viewModel { CoinsListViewModel(get()) }
+    singleOf(::GetCoinsListUseCase)
+    singleOf(::GetCoinDetailUseCase)
+    singleOf(::CoinRemoteDataRepository).bind<CoinRepository>()
+
+
+}

@@ -14,20 +14,16 @@ class CoinRemoteDataRepository(
     private val httpClient: HttpClient
 ) : CoinRepository {
 
-    companion object Companion {
-        private const val BASE_URL = "https://api.coinranking.com/v2"
-    }
-
     override suspend fun getListOfCoins(): Result<CoinResponseDto, DataError.Remote> {
-        return safeApiCall { httpClient.get("$BASE_URL/coins") }
+        return safeApiCall { httpClient.get("coins") }
     }
 
     override suspend fun getPriceHistory(coinId: String): Result<CoinHistoryResponseDto, DataError.Remote> {
-        return safeApiCall { httpClient.get("$BASE_URL/$coinId/price-history") }
+        return safeApiCall { httpClient.get("$coinId/price-history") }
     }
 
     override suspend fun getCoinById(coinId: String): Result<CoinDetailsResponseDto, DataError.Remote> {
-        return safeApiCall { httpClient.get("$BASE_URL/coin/$coinId") }
+        return safeApiCall { httpClient.get("coin/$coinId") }
     }
 
 }

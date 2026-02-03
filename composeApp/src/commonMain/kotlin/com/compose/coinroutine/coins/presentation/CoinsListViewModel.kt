@@ -7,6 +7,7 @@ import com.compose.coinroutine.coins.domain.usecase.GetCoinsListUseCase
 import com.compose.coinroutine.core.domain.Result
 import com.compose.coinroutine.core.util.formatFiat
 import com.compose.coinroutine.core.util.formatPercentage
+import com.compose.coinroutine.core.util.toUiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -40,7 +41,7 @@ class CoinsListViewModel(
                 _uiState.update {
                     it.copy(
                         coins = emptyList(),
-                        error = null //TODO: response.error.getStringResource()
+                        error = response.error.toUiText()
                     )
                 }
             }

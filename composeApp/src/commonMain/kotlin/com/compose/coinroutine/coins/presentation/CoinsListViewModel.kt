@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.compose.coinroutine.coins.domain.model.CoinModel
 import com.compose.coinroutine.coins.domain.usecase.GetCoinsListUseCase
 import com.compose.coinroutine.core.domain.Result
+import com.compose.coinroutine.core.util.formatFiat
+import com.compose.coinroutine.core.util.formatPercentage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -50,9 +52,9 @@ class CoinsListViewModel(
         name = this.coin.name,
         symbol = this.coin.symbol,
         iconUrl = this.coin.iconUrl,
-        formattedPrice = this.price,
-        formattedChange = this.change,
-        isPositive = this.change.toDouble() >= 0
+        formattedPrice = formatFiat(this.price),
+        formattedChange = formatPercentage(this.change),
+        isPositive = this.change >= 0
     )
 
 }

@@ -1,5 +1,6 @@
 package com.compose.coinroutine.core.data.network
 
+import com.compose.coinroutine.BuildConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
@@ -32,7 +33,9 @@ object HttpClientFactory {
                 socketTimeoutMillis = 30_000
             }
             defaultRequest {
+                url(BuildConfig.API_BASE_URL)
                 headers.append("Accept", "application/json")
+                headers.append("x-access-token", BuildConfig.API_KEY)
                 contentType(ContentType.Application.Json)
             }
         }

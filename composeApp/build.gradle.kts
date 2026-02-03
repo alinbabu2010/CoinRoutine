@@ -30,7 +30,7 @@ buildConfig {
 kotlin {
     androidLibrary {
         namespace = "com.compose.coinroutine"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk = 36
 
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)

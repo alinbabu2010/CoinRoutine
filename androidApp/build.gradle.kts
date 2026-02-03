@@ -6,11 +6,11 @@ plugins {
 
 android {
     namespace = "com.compose.coinroutine"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk = 36
 
     defaultConfig {
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
+        minSdk = 24
+        targetSdk = 36
     }
     packaging {
         resources {

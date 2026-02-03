@@ -13,8 +13,8 @@ fun CoinItemDto.toCoinModel() = CoinModel(
         symbol = this.symbol,
         iconUrl = this.iconUrl
     ),
-    price = this.price,
-    change = this.change
+    price = this.price.toDouble(),
+    change = this.change.toDouble()
 )
 
 fun CoinPriceDto.toCoinPriceModel() = CoinPriceModel(

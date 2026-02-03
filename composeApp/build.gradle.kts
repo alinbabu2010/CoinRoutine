@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -9,6 +10,21 @@ plugins {
     alias(libs.plugins.room)
     alias(libs.plugins.ksp)
     alias(libs.plugins.buildConfig)
+}
+
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun getLocalProperty(name: String, default: String = ""): String {
+    return localProps.getProperty(name) ?: default
+}
+
+buildConfig {
+    packageName("com.compose.coinroutine")
+    buildConfigField("API_BASE_URL", "https://api.coinranking.com/v2/")
+    buildConfigField("API_KEY", getLocalProperty("API_KEY"))
 }
 
 kotlin {

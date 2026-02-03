@@ -25,6 +25,7 @@ object HttpClientFactory {
                 })
             }
             install(Logging) {
+                logger = platformLogger
                 level = LogLevel.ALL
             }
             install(HttpTimeout) {

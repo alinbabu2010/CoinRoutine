@@ -30,9 +30,9 @@ class CoinsListViewModel(
     private suspend fun getAllCoins() {
         when (val response = getCoinsListUseCase()) {
             is Result.Success -> {
-                _uiState.update {
+                _uiState.update { coinUiState ->
                     val coins = response.data.map { it.toCoinUiModel() }
-                    it.copy(coins = coins, error = null)
+                    coinUiState.copy(coins = coins, error = null)
                 }
             }
 

@@ -3,6 +3,7 @@ package com.compose.coinroutine.di
 import com.compose.coinroutine.coins.data.repository.CoinRemoteDataRepository
 import com.compose.coinroutine.coins.domain.repository.CoinRepository
 import com.compose.coinroutine.coins.domain.usecase.GetCoinDetailUseCase
+import com.compose.coinroutine.coins.domain.usecase.GetCoinPriceHistoryUseCase
 import com.compose.coinroutine.coins.domain.usecase.GetCoinsListUseCase
 import com.compose.coinroutine.coins.presentation.CoinsListViewModel
 import com.compose.coinroutine.core.data.network.HttpClientFactory
@@ -27,9 +28,10 @@ val sharedModule = module {
 
     single<HttpClient> { HttpClientFactory.create(get()) }
 
-    viewModel { CoinsListViewModel(get()) }
+    viewModel { CoinsListViewModel(get(), get()) }
     singleOf(::GetCoinsListUseCase)
     singleOf(::GetCoinDetailUseCase)
+    singleOf(::GetCoinPriceHistoryUseCase)
     singleOf(::CoinRemoteDataRepository).bind<CoinRepository>()
 
 

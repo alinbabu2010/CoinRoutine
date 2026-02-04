@@ -19,7 +19,7 @@ class CoinRemoteDataRepository(
     }
 
     override suspend fun getPriceHistory(coinId: String): Result<CoinHistoryResponseDto, DataError.Remote> {
-        return safeApiCall { httpClient.get("$coinId/price-history") }
+        return safeApiCall { httpClient.get("coin/$coinId/price-history") }
     }
 
     override suspend fun getCoinById(coinId: String): Result<CoinDetailsResponseDto, DataError.Remote> {

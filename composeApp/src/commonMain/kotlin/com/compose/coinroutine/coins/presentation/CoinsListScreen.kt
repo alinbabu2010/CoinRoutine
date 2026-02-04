@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,6 +78,7 @@ fun CoinsListContent(
             )
         }
         CoinsList(
+            isLoading = uiState.isLoading,
             coins = uiState.coins,
             onCoinClick = onCoinClick,
             onCoinLongPress = onCoinLongPress
@@ -83,8 +86,10 @@ fun CoinsListContent(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CoinsList(
+    isLoading: Boolean,
     coins: List<CoinUiModel>,
     onCoinClick: (String) -> Unit,
     onCoinLongPress: (String) -> Unit
@@ -107,6 +112,16 @@ fun CoinsList(
                     fontSize = MaterialTheme.typography.titleLarge.fontSize,
                     modifier = Modifier.padding(vertical = 8.dp)
                 )
+            }
+            if (isLoading) {
+                item {
+                    Box(
+                        modifier = Modifier.fillParentMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularWavyProgressIndicator(modifier = Modifier.size(60.dp))
+                    }
+                }
             }
             items(coins.size) { index ->
                 val isLastItem = index == coins.size - 1

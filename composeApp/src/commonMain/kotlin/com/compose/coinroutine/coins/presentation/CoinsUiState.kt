@@ -5,6 +5,7 @@ import org.jetbrains.compose.resources.StringResource
 
 @Stable
 data class CoinsUiState(
+    val isLoading: Boolean = false,
     val error: StringResource? = null,
     val coins: List<CoinUiModel> = emptyList(),
     val chartUiState: CoinChartUiState? = null,

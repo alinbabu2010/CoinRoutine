@@ -28,7 +28,7 @@ class CoinsListViewModel(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = CoinsUiState()
+            initialValue = CoinsUiState(isLoading = true)
         )
 
     private suspend fun getAllCoins() {

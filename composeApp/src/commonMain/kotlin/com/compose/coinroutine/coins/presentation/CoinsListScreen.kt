@@ -32,9 +32,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import coinroutine.composeapp.generated.resources.Res
+import coinroutine.composeapp.generated.resources.coins_list_title
 import com.compose.coinroutine.coins.presentation.components.CoinChartDialog
 import com.compose.coinroutine.core.presentation.theme.CoinRoutineTheme
 import com.compose.coinroutine.core.presentation.theme.LocalCoinRoutineColorPalette
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -99,7 +102,7 @@ fun CoinsList(
         ) {
             item {
                 Text(
-                    text = "🔥🔥 Top Coins",
+                    text = stringResource(Res.string.coins_list_title),
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = MaterialTheme.typography.titleLarge.fontSize,
                     modifier = Modifier.padding(vertical = 8.dp)

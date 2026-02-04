@@ -7,4 +7,7 @@
     <string name="error_too_many_requests">Just wait a minute and try again!</string>
     <string name="error_serialization">Couldn't parse data.</string>
     <string name="error_insufficient_balance">Insufficient funds!</string>
+
+    <string name="coin_chart_title">24h Performance Chart for %1$s</string>
+    <string name="dialog_dismiss_text">Close</string>
 </resources>

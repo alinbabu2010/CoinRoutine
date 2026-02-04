@@ -6,15 +6,18 @@ import io.ktor.client.call.body
 import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.statement.HttpResponse
 import io.ktor.util.network.UnresolvedAddressException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 
 suspend inline fun <reified T> safeApiCall(
     crossinline apiCall: suspend () -> HttpResponse
 ): Result<T, DataError.Remote> {
     return try {
-        val response = apiCall()
+        val response = withContext(Dispatchers.IO) { apiCall() }
         responseToResult(response)
     } catch (e: Exception) {
         currentCoroutineContext().ensureActive()

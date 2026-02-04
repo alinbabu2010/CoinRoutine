@@ -91,5 +91,10 @@ class CoinsListViewModel(
         }
     }
 
+    fun onDismissChart() {
+        _uiState.update {
+            it.copy(chartUiState = null)
+        }
+    }
 
 }

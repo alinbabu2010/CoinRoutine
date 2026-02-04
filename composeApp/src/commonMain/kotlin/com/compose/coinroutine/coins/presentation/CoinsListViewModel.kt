@@ -3,6 +3,7 @@ package com.compose.coinroutine.coins.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.compose.coinroutine.coins.domain.model.CoinModel
+import com.compose.coinroutine.coins.domain.usecase.GetCoinPriceHistoryUseCase
 import com.compose.coinroutine.coins.domain.usecase.GetCoinsListUseCase
 import com.compose.coinroutine.core.domain.Result
 import com.compose.coinroutine.core.util.formatFiat
@@ -13,10 +14,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 
 class CoinsListViewModel(
-    private val getCoinsListUseCase: GetCoinsListUseCase
+    private val getCoinsListUseCase: GetCoinsListUseCase,
+    private val getCoinPriceHistoryUseCase: GetCoinPriceHistoryUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CoinsUiState())
@@ -57,5 +60,36 @@ class CoinsListViewModel(
         formattedChange = formatPercentage(this.change),
         isPositive = this.change >= 0
     )
+
+    fun onCoinLongPressed(coinId: String) {
+        _uiState.update {
+            it.copy(chartUiState = CoinChartUiState(isLoading = true))
+        }
+
+        viewModelScope.launch {
+            when (val response = getCoinPriceHistoryUseCase(coinId)) {
+                is Result.Success -> {
+                    val sparkLine = response.data.sortedBy { it.timestamp }.map { it.price }
+                    val coinName = _uiState.value.coins.firstOrNull { it.id == coinId }?.name ?: ""
+                    _uiState.update { coinUiState ->
+                        coinUiState.copy(
+                            chartUiState = CoinChartUiState(
+                                sparkLine = sparkLine,
+                                isLoading = false,
+                                coinName = coinName
+                            )
+                        )
+                    }
+                }
+
+                is Result.Failure -> {
+                    _uiState.update {
+                        it.copy(chartUiState = CoinChartUiState(isLoading = false))
+                    }
+                }
+            }
+        }
+    }
+
 
 }

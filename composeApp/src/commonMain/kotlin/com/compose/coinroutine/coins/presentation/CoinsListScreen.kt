@@ -1,7 +1,7 @@
 package com.compose.coinroutine.coins.presentation
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.compose.coinroutine.coins.presentation.components.CoinChartDialog
 import com.compose.coinroutine.core.presentation.theme.CoinRoutineTheme
 import com.compose.coinroutine.core.presentation.theme.LocalCoinRoutineColorPalette
 import org.koin.compose.viewmodel.koinViewModel
@@ -46,11 +47,18 @@ fun CoinsListScreen(
     CoinsListContent(
         uiState = uiState,
         onCoinClick = onCoinClick,
+        onCoinLongPress = { coinId -> coinsListViewModel.onCoinLongPressed(coinId) },
+        onDismissChart = { coinsListViewModel.onDismissChart() }
     )
 }
 
 @Composable
-fun CoinsListContent(uiState: CoinsUiState, onCoinClick: (String) -> Unit) {
+fun CoinsListContent(
+    uiState: CoinsUiState,
+    onCoinClick: (String) -> Unit,
+    onCoinLongPress: (String) -> Unit,
+    onDismissChart: () -> Unit
+) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -58,15 +66,26 @@ fun CoinsListContent(uiState: CoinsUiState, onCoinClick: (String) -> Unit) {
             .windowInsetsPadding(WindowInsets.statusBars)
             .padding(horizontal = 8.dp)
     ) {
+        if (uiState.chartUiState != null) {
+            CoinChartDialog(
+                onDismissRequest = onDismissChart,
+                chartUiState = uiState.chartUiState
+            )
+        }
         CoinsList(
             coins = uiState.coins,
             onCoinClick = onCoinClick,
+            onCoinLongPress = onCoinLongPress
         )
     }
 }
 
 @Composable
-fun CoinsList(coins: List<CoinUiModel>, onCoinClick: (String) -> Unit) {
+fun CoinsList(
+    coins: List<CoinUiModel>,
+    onCoinClick: (String) -> Unit,
+    onCoinLongPress: (String) -> Unit
+) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -92,7 +111,8 @@ fun CoinsList(coins: List<CoinUiModel>, onCoinClick: (String) -> Unit) {
                 CoinListItem(
                     modifier = if (isLastItem) Modifier.padding(bottom = 16.dp) else Modifier,
                     coin = coin,
-                    onCoinClick = onCoinClick
+                    onCoinClick = onCoinClick,
+                    onCoinLongPress = onCoinLongPress
                 )
             }
         }
@@ -101,7 +121,12 @@ fun CoinsList(coins: List<CoinUiModel>, onCoinClick: (String) -> Unit) {
 
 
 @Composable
-fun CoinListItem(modifier: Modifier, coin: CoinUiModel, onCoinClick: (String) -> Unit) {
+fun CoinListItem(
+    modifier: Modifier,
+    coin: CoinUiModel,
+    onCoinClick: (String) -> Unit,
+    onCoinLongPress: (String) -> Unit
+) {
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -110,7 +135,10 @@ fun CoinListItem(modifier: Modifier, coin: CoinUiModel, onCoinClick: (String) ->
                 color = MaterialTheme.colorScheme.surfaceContainer,
                 shape = RoundedCornerShape(4.dp),
             )
-            .clickable { onCoinClick(coin.id) }
+            .combinedClickable(
+                onLongClick = { onCoinLongPress(coin.id) },
+                onClick = { onCoinClick(coin.id) }
+            )
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp)
@@ -175,7 +203,8 @@ fun CoinListItemPreview() {
                 formattedChange = "+2.5%",
                 isPositive = true
             ),
-            onCoinClick = {}
+            onCoinClick = {},
+            onCoinLongPress = {}
         )
 
     }

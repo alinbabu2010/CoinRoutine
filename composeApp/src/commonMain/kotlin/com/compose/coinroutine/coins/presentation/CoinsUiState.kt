@@ -7,4 +7,12 @@ import org.jetbrains.compose.resources.StringResource
 data class CoinsUiState(
     val error: StringResource? = null,
     val coins: List<CoinUiModel> = emptyList(),
+    val chartUiState: CoinChartUiState? = null,
+)
+
+@Stable
+data class CoinChartUiState(
+    val sparkLine: List<Double> = emptyList(),
+    val isLoading: Boolean = false,
+    val coinName: String = "",
 )

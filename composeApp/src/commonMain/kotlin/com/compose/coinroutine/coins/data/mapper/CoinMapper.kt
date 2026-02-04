@@ -18,6 +18,6 @@ fun CoinItemDto.toCoinModel() = CoinModel(
 )
 
 fun CoinPriceDto.toCoinPriceModel() = CoinPriceModel(
-    price = this.price.toDouble(),
+    price = this.price?.toDouble() ?: 0.0,
     timestamp = this.timestamp
 )

@@ -1,5 +1,6 @@
 package com.compose.coinroutine.di
 
+import androidx.room.RoomDatabase
 import com.compose.coinroutine.coins.data.repository.CoinRemoteDataRepository
 import com.compose.coinroutine.coins.domain.repository.CoinRepository
 import com.compose.coinroutine.coins.domain.usecase.GetCoinDetailUseCase
@@ -7,6 +8,8 @@ import com.compose.coinroutine.coins.domain.usecase.GetCoinPriceHistoryUseCase
 import com.compose.coinroutine.coins.domain.usecase.GetCoinsListUseCase
 import com.compose.coinroutine.coins.presentation.CoinsListViewModel
 import com.compose.coinroutine.core.data.network.HttpClientFactory
+import com.compose.coinroutine.portfolio.data.local.PortfolioDatabase
+import com.compose.coinroutine.portfolio.data.local.getPortfolioDatabase
 import io.ktor.client.HttpClient
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -27,6 +30,10 @@ expect val platformModule: Module
 val sharedModule = module {
 
     single<HttpClient> { HttpClientFactory.create(get()) }
+
+    single {
+        getPortfolioDatabase(get<RoomDatabase.Builder<PortfolioDatabase>>())
+    }
 
     viewModel { CoinsListViewModel(get(), get()) }
     singleOf(::GetCoinsListUseCase)

@@ -16,7 +16,7 @@ interface PortfolioDao {
     fun getAllOwnedCoins(): Flow<List<PortfolioCoinEntity>>
 
     @Query("SELECT * FROM PortfolioCoinEntity WHERE coinId = :coinId")
-    fun getOwnedCoinById(coinId: String): PortfolioCoinEntity?
+    suspend fun getOwnedCoinById(coinId: String): PortfolioCoinEntity?
 
     @Query("DELETE FROM PortfolioCoinEntity WHERE coinId = :coinId")
     suspend fun deletePortfolioItem(coinId: String)

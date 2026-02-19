@@ -10,6 +10,9 @@ import com.compose.coinroutine.coins.presentation.CoinsListViewModel
 import com.compose.coinroutine.core.data.network.HttpClientFactory
 import com.compose.coinroutine.portfolio.data.local.PortfolioDatabase
 import com.compose.coinroutine.portfolio.data.local.getPortfolioDatabase
+import com.compose.coinroutine.portfolio.data.repository.PortfolioRepositoryImpl
+import com.compose.coinroutine.portfolio.domain.repository.PortfolioRepository
+import com.compose.coinroutine.portfolio.presentation.PortfolioViewModel
 import io.ktor.client.HttpClient
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -41,5 +44,7 @@ val sharedModule = module {
     singleOf(::GetCoinPriceHistoryUseCase)
     singleOf(::CoinRemoteDataRepository).bind<CoinRepository>()
 
+    viewModel { PortfolioViewModel(get()) }
+    singleOf(::PortfolioRepositoryImpl).bind<PortfolioRepository>()
 
 }

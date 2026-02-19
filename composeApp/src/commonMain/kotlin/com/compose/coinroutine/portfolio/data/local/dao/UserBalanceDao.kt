@@ -9,10 +9,10 @@ import com.compose.coinroutine.portfolio.data.local.entites.UserBalanceEntity
 interface UserBalanceDao {
 
     @Query("SELECT cashBalance FROM UserBalanceEntity WHERE id = 1")
-    suspend fun getUserBalance(): Double?
+    suspend fun getCashBalance(): Double?
 
     @Upsert
-    suspend fun insetBalance(userBalanceEntity: UserBalanceEntity)
+    suspend fun insertBalance(userBalanceEntity: UserBalanceEntity)
 
     @Query("UPDATE UserBalanceEntity SET cashBalance = :newBalance WHERE id = 1")
     suspend fun updateCashBalance(newBalance: Double)

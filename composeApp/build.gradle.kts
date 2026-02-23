@@ -98,6 +98,7 @@ kotlin {
 
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
+        freeCompilerArgs.add("-Xbinary=bundleId=com.compose.coinroutine")
     }
 
 }

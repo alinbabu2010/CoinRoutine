@@ -44,6 +44,8 @@ val sharedModule = module {
     singleOf(::GetCoinPriceHistoryUseCase)
     singleOf(::CoinRemoteDataRepository).bind<CoinRepository>()
 
+    single { get<PortfolioDatabase>().portfolioDao() }
+    single { get<PortfolioDatabase>().userBalanceDao() }
     viewModel { PortfolioViewModel(get()) }
     singleOf(::PortfolioRepositoryImpl).bind<PortfolioRepository>()
 

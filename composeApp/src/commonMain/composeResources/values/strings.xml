@@ -12,4 +12,11 @@
 
     <string name="coin_chart_title">24h Performance Chart for %1$s</string>
     <string name="dialog_dismiss_text">Close</string>
+
+    <string name="total_value">Total Value:</string>
+    <string name="cash_balance">Cash Balance: %1$s</string>
+    <string name="owned_coins">💰Owned Coins</string>
+    <string name="buy_coin">Buy Coin</string>
+    <string name="empty_portfolio">No coins in your portfolio yet</string>
+    <string name="discover_coins">Discover coins</string>
 </resources>

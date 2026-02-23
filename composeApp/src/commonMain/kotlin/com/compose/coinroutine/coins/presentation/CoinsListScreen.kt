@@ -58,7 +58,7 @@ fun CoinsListScreen(
 }
 
 @Composable
-fun CoinsListContent(
+private fun CoinsListContent(
     uiState: CoinsUiState,
     onCoinClick: (String) -> Unit,
     onCoinLongPress: (String) -> Unit,
@@ -88,7 +88,7 @@ fun CoinsListContent(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun CoinsList(
+private fun CoinsList(
     isLoading: Boolean,
     coins: List<CoinUiModel>,
     onCoinClick: (String) -> Unit,
@@ -139,7 +139,7 @@ fun CoinsList(
 
 
 @Composable
-fun CoinListItem(
+private fun CoinListItem(
     modifier: Modifier,
     coin: CoinUiModel,
     onCoinClick: (String) -> Unit,
@@ -208,7 +208,7 @@ fun CoinListItem(
 
 @Composable
 @Preview
-fun CoinListItemPreview() {
+private fun CoinListItemPreview() {
     CoinRoutineTheme {
         CoinListItem(
             modifier = Modifier,

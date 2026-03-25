@@ -19,4 +19,10 @@
     <string name="buy_coin">Buy Coin</string>
     <string name="empty_portfolio">No coins in your portfolio yet</string>
     <string name="discover_coins">Discover coins</string>
+
+    <string name="buy_amount">Buy Amount</string>
+    <string name="sell_amount">Sell Amount</string>
+
+    <string name="buy_now">Buy Now</string>
+    <string name="sell_now">Sell Now</string>
 </resources>

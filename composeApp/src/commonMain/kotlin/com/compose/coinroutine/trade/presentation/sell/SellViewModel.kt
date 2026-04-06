@@ -82,6 +82,10 @@ class SellViewModel(
         }
     }
 
+    fun onAmountChange(newAmount: String) {
+        _amount.value = newAmount
+    }
+
     fun onSellClicked() {
         val tradeCoin = _state.value.coin ?: return
         viewModelScope.launch {

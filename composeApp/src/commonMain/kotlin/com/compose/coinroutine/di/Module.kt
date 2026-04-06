@@ -15,6 +15,8 @@ import com.compose.coinroutine.portfolio.domain.repository.PortfolioRepository
 import com.compose.coinroutine.portfolio.presentation.PortfolioViewModel
 import com.compose.coinroutine.trade.domain.BuyCoinUseCase
 import com.compose.coinroutine.trade.domain.SellCoinUseCase
+import com.compose.coinroutine.trade.presentation.buy.BuyViewModel
+import com.compose.coinroutine.trade.presentation.sell.SellViewModel
 import io.ktor.client.HttpClient
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -53,5 +55,7 @@ val sharedModule = module {
 
     singleOf(::BuyCoinUseCase)
     singleOf(::SellCoinUseCase)
+    viewModel { BuyViewModel(get(), get(), get()) }
+    viewModel { SellViewModel(get(), get(), get()) }
 
 }

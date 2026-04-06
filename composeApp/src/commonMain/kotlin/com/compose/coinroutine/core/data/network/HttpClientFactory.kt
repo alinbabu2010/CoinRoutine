@@ -1,6 +1,6 @@
 package com.compose.coinroutine.core.data.network
 
-import com.compose.coinroutine.BuildConfig
+import com.compose.coinroutine.shared.BuildConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout

@@ -22,7 +22,7 @@ fun getLocalProperty(name: String, default: String = ""): String {
 }
 
 buildConfig {
-    packageName("com.compose.coinroutine")
+    packageName("com.compose.coinroutine.shared")
     buildConfigField("API_BASE_URL", "https://api.coinranking.com/v2/")
     buildConfigField("API_KEY", getLocalProperty("API_KEY"))
 }

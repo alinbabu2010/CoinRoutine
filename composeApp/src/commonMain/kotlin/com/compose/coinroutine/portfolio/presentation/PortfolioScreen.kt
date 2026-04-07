@@ -56,7 +56,9 @@ fun PortfolioScreen(
 
     if (uiState.isLoading) {
         Box(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.inversePrimary),
             contentAlignment = Alignment.Center
         ) {
             CircularWavyProgressIndicator(

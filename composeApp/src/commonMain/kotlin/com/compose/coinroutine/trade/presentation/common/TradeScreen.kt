@@ -190,7 +190,7 @@ fun CenteredDollarTextField(
                 innerTextField()
             }
         },
-        cursorBrush = SolidColor(Color.White),
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
         visualTransformation = currencyVisualTransformation
     )
 }

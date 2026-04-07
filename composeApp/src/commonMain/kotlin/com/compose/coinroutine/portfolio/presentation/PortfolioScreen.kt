@@ -215,7 +215,7 @@ private fun PortfolioCoinListItem(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(4.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .clickable { onClick() }
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),

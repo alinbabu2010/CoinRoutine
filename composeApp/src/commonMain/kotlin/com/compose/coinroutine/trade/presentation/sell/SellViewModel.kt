@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class SellViewModel(
@@ -103,10 +104,12 @@ class SellViewModel(
                 }
 
                 is Result.Failure -> {
-                    _state.value = TradeState(
-                        isLoading = false,
-                        error = sellCoinResponse.error.toUiText()
-                    )
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            error = sellCoinResponse.error.toUiText()
+                        )
+                    }
                 }
             }
         }

@@ -21,11 +21,9 @@ import kotlinx.coroutines.launch
 class SellViewModel(
     private val getCoinDetailUseCase: GetCoinDetailUseCase,
     private val portfolioRepository: PortfolioRepository,
-    private val sellCoinUseCase: SellCoinUseCase
+    private val sellCoinUseCase: SellCoinUseCase,
+    private val coinId: String
 ) : ViewModel() {
-
-    private val tempCoinId =
-        "1" // Removed later after implementing navigation and passing coinId as argument
 
     private val _amount = MutableStateFlow("")
     private val _state = MutableStateFlow(TradeState())
@@ -35,7 +33,7 @@ class SellViewModel(
     ) { state, amount ->
         state.copy(amount = amount)
     }.onStart {
-        when (val portfolioCoinResponse = portfolioRepository.getPortfolioCoin(tempCoinId)) {
+        when (val portfolioCoinResponse = portfolioRepository.getPortfolioCoin(coinId)) {
             is Result.Success -> {
                 portfolioCoinResponse.data?.ownedAmountInUnit?.let { balance ->
                     getCoinDetails(balance)
@@ -57,7 +55,7 @@ class SellViewModel(
     )
 
     private suspend fun getCoinDetails(ownedAmountInUnit: Double) {
-        when (val coinResponse = getCoinDetailUseCase(tempCoinId)) {
+        when (val coinResponse = getCoinDetailUseCase(coinId)) {
             is Result.Success -> {
                 val availableAmountInFiat = ownedAmountInUnit * coinResponse.data.price
                 _state.value = TradeState(

@@ -51,6 +51,8 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
+            // Native-only setting; keeps JVM/Android compilations free of -Xbinary flags.
+            binaryOption("bundleId", "com.compose.coinroutine")
         }
     }
 
@@ -107,7 +109,6 @@ kotlin {
 
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
-        freeCompilerArgs.add("-Xbinary=bundleId=com.compose.coinroutine")
     }
 
 }
@@ -122,4 +123,3 @@ dependencies {
     add("kspIosArm64", libs.room.compiler)
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
-

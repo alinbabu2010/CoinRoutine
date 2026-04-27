@@ -32,6 +32,9 @@ kotlin {
         namespace = "com.compose.coinroutine"
         compileSdk = 36
 
+        // Enable JVM/host-side Android unit test task generation for this KMP target.
+        withHostTestBuilder {}
+
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
         }
@@ -93,6 +96,12 @@ kotlin {
             implementation(libs.test.turbine)
             implementation(libs.test.assertk)
             implementation(libs.compose.ui.test)
+        }
+        named("androidHostTest").configure {
+            dependencies {
+                implementation(libs.kotlin.testJunit)
+                implementation(libs.junit)
+            }
         }
     }
 

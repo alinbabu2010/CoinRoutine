@@ -54,7 +54,21 @@ fun PortfolioScreen(
     val portfolioViewModel = koinViewModel<PortfolioViewModel>()
     val uiState by portfolioViewModel.uiState.collectAsStateWithLifecycle()
 
-    if (uiState.isLoading) {
+    PortfolioScreenContent(
+        portfolioUiState = uiState,
+        onCoinItemClicked = onCoinItemClicked,
+        onDiscoverCoinsClicked = onDiscoverCoinsClicked
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun PortfolioScreenContent(
+    portfolioUiState: PortfolioState,
+    onCoinItemClicked: (String) -> Unit,
+    onDiscoverCoinsClicked: () -> Unit
+) {
+    if (portfolioUiState.isLoading) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -68,7 +82,7 @@ fun PortfolioScreen(
         }
     } else {
         PortfolioContent(
-            portfolioUiState = uiState,
+            portfolioUiState = portfolioUiState,
             onCoinItemClicked = onCoinItemClicked,
             onDiscoverCoinsClicked = onDiscoverCoinsClicked
         )

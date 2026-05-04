@@ -53,7 +53,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun TradeScreen(
     state: TradeState,
-    tradType: TradeType,
+    tradeType: TradeType,
     onAmountChange: (String) -> Unit,
     onSubmitClicked: () -> Unit,
 ) {
@@ -94,7 +94,7 @@ fun TradeScreen(
                 )
             }
             Text(
-                text = when (tradType) {
+                text = when (tradeType) {
                     TradeType.BUY -> stringResource(Res.string.buy_amount)
                     TradeType.SELL -> stringResource(Res.string.sell_amount)
                 },
@@ -124,7 +124,7 @@ fun TradeScreen(
         Button(
             onClick = onSubmitClicked,
             colors = ButtonDefaults.buttonColors(
-                containerColor = when (tradType) {
+                containerColor = when (tradeType) {
                     TradeType.BUY -> LocalCoinRoutineColorPalette.current.profitGreen
                     TradeType.SELL -> LocalCoinRoutineColorPalette.current.lossRed
                 }
@@ -135,12 +135,12 @@ fun TradeScreen(
                 .clip(RoundedCornerShape(32.dp))
         ) {
             Text(
-                text = when (tradType) {
+                text = when (tradeType) {
                     TradeType.BUY -> stringResource(Res.string.buy_now)
                     TradeType.SELL -> stringResource(Res.string.sell_now)
                 },
                 style = MaterialTheme.typography.bodyLarge,
-                color = when (tradType) {
+                color = when (tradeType) {
                     TradeType.BUY -> MaterialTheme.colorScheme.onPrimary
                     TradeType.SELL -> MaterialTheme.colorScheme.onBackground
                 }
@@ -221,7 +221,7 @@ private fun TradeScreenBuyPreview() {
                 availableAmount = "Available: 1,250.00",
                 error = null
             ),
-            tradType = TradeType.BUY,
+            tradeType = TradeType.BUY,
             onAmountChange = {},
             onSubmitClicked = {}
         )
@@ -244,7 +244,7 @@ private fun TradeScreenSellPreview() {
                 availableAmount = "Available: 0.75 BTC",
                 error = null
             ),
-            tradType = TradeType.SELL,
+            tradeType = TradeType.SELL,
             onAmountChange = {},
             onSubmitClicked = {}
         )

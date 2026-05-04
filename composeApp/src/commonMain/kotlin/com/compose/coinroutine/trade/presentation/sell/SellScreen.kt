@@ -40,7 +40,7 @@ fun SellScreen(
 
     TradeScreen(
         state = state,
-        tradType = TradeType.SELL,
+        tradeType = TradeType.SELL,
         onAmountChange = viewModel::onAmountChange,
         onSubmitClicked = viewModel::onSellClicked
     )

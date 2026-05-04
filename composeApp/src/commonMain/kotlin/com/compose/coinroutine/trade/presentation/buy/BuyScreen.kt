@@ -40,7 +40,7 @@ fun BuyScreen(
 
     TradeScreen(
         state = state,
-        tradType = TradeType.BUY,
+        tradeType = TradeType.BUY,
         onAmountChange = viewModel::onAmountChange,
         onSubmitClicked = viewModel::onBuyClicked
     )

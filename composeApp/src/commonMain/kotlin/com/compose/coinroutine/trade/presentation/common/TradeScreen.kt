@@ -32,6 +32,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
@@ -90,7 +91,7 @@ fun TradeScreen(
                     text = state.coin?.name ?: "",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.padding(4.dp)
+                    modifier = Modifier.padding(4.dp).testTag(TradeScreenTags.COIN_NAME)
                 )
             }
             Text(
@@ -116,7 +117,7 @@ fun TradeScreen(
                     text = stringResource(state.error),
                     style = MaterialTheme.typography.labelLarge,
                     color = LocalCoinRoutineColorPalette.current.lossRed,
-                    modifier = Modifier.padding(8.dp)
+                    modifier = Modifier.padding(8.dp).testTag(TradeScreenTags.ERROR)
                 )
             }
 
@@ -249,4 +250,9 @@ private fun TradeScreenSellPreview() {
             onSubmitClicked = {}
         )
     }
+}
+
+internal object TradeScreenTags {
+    const val COIN_NAME = "trade_screen_coin_name"
+    const val ERROR = "trade_screen_error"
 }

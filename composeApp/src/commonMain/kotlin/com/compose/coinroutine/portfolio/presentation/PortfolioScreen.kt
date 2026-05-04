@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -76,7 +77,9 @@ internal fun PortfolioScreenContent(
             contentAlignment = Alignment.Center
         ) {
             CircularWavyProgressIndicator(
-                modifier = Modifier.size(64.dp),
+                modifier = Modifier
+                    .size(64.dp)
+                    .testTag(PortfolioScreenTags.LOADING),
                 color = LocalCoinRoutineColorPalette.current.profitGreen
             )
         }
@@ -91,7 +94,7 @@ internal fun PortfolioScreenContent(
 }
 
 @Composable
-private fun PortfolioContent(
+internal fun PortfolioContent(
     portfolioUiState: PortfolioState,
     onCoinItemClicked: (String) -> Unit,
     onDiscoverCoinsClicked: () -> Unit
@@ -158,7 +161,8 @@ private fun PortfolioBalanceSection(
                     colors = ButtonDefaults.buttonColors(
                         containerColor = LocalCoinRoutineColorPalette.current.profitGreen,
                     ),
-                    contentPadding = PaddingValues(horizontal = 64.dp)
+                    contentPadding = PaddingValues(horizontal = 64.dp),
+                    modifier = Modifier.testTag(PortfolioScreenTags.BUY_BUTTON)
                 ) {
                     Text(
                         text = stringResource(Res.string.buy_coin),
@@ -204,7 +208,9 @@ private fun PortfolioCoinsList(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag(PortfolioScreenTags.COINS_LIST),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(coins) { coin ->
@@ -228,6 +234,7 @@ private fun PortfolioCoinListItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .testTag("${PortfolioScreenTags.ITEM_PREFIX}${coin.id}")
             .clip(RoundedCornerShape(4.dp))
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .clickable { onClick() }
@@ -289,7 +296,10 @@ private fun PortfolioEmptySection(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        modifier = Modifier.fillMaxSize().padding(32.dp)
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(32.dp)
+            .testTag(PortfolioScreenTags.EMPTY_SECTION)
     ) {
         Text(
             text = stringResource(Res.string.empty_portfolio),
@@ -302,7 +312,8 @@ private fun PortfolioEmptySection(
             colors = ButtonDefaults.buttonColors(
                 containerColor = LocalCoinRoutineColorPalette.current.profitGreen,
             ),
-            contentPadding = PaddingValues(horizontal = 64.dp)
+            contentPadding = PaddingValues(horizontal = 64.dp),
+            modifier = Modifier.testTag(PortfolioScreenTags.DISCOVER_BUTTON)
         ) {
             Text(
                 text = stringResource(Res.string.discover_coins),
@@ -311,4 +322,13 @@ private fun PortfolioEmptySection(
             )
         }
     }
+}
+
+internal object PortfolioScreenTags {
+    const val LOADING = "portfolio_loading"
+    const val BUY_BUTTON = "portfolio_buy_button"
+    const val COINS_LIST = "portfolio_coins_list"
+    const val EMPTY_SECTION = "portfolio_empty_section"
+    const val DISCOVER_BUTTON = "portfolio_discover_button"
+    const val ITEM_PREFIX = "portfolio_coin_item_"
 }

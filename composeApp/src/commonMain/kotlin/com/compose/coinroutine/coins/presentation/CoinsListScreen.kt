@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,7 +59,7 @@ fun CoinsListScreen(
 }
 
 @Composable
-private fun CoinsListContent(
+internal fun CoinsListContent(
     uiState: CoinsUiState,
     onCoinClick: (String) -> Unit,
     onCoinLongPress: (String) -> Unit,
@@ -101,7 +102,9 @@ private fun CoinsList(
         contentAlignment = Alignment.Center
     ) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag(CoinsListScreenTags.LIST),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = WindowInsets.navigationBars.asPaddingValues()
         ) {
@@ -119,7 +122,11 @@ private fun CoinsList(
                         modifier = Modifier.fillParentMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularWavyProgressIndicator(modifier = Modifier.size(60.dp))
+                        CircularWavyProgressIndicator(
+                            modifier = Modifier
+                                .size(60.dp)
+                                .testTag(CoinsListScreenTags.LOADING)
+                        )
                     }
                 }
             }
@@ -148,6 +155,7 @@ private fun CoinListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .testTag("${CoinsListScreenTags.ITEM_PREFIX}${coin.id}")
             .clip(RoundedCornerShape(4.dp))
             .background(
                 color = MaterialTheme.colorScheme.surfaceContainer,
@@ -226,4 +234,10 @@ private fun CoinListItemPreview() {
         )
 
     }
+}
+
+internal object CoinsListScreenTags {
+    const val LOADING = "coins_loading"
+    const val LIST = "coins_list"
+    const val ITEM_PREFIX = "coin_list_item_"
 }

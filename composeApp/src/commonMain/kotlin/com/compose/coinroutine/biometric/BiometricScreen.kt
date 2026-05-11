@@ -17,12 +17,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coinroutine.composeapp.generated.resources.Res
 import coinroutine.composeapp.generated.resources.biometric_not_available
 import coinroutine.composeapp.generated.resources.login
 import com.compose.coinroutine.core.presentation.theme.LocalCoinRoutineColorPalette
+import com.compose.coinroutine.core.presentation.theme.commeFontFamily
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -50,6 +52,9 @@ fun BiometricScreen(
             Text(
                 text = "CoinRoutine",
                 color = MaterialTheme.colorScheme.onBackground,
+                style = TextStyle(
+                    fontFamily = commeFontFamily()
+                ),
                 fontSize = MaterialTheme.typography.displayMedium.fontSize
             )
             Spacer(modifier = Modifier.height(4.dp))

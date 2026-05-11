@@ -8,7 +8,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.compose.coinroutine.biometric.BiometricScreen
 import com.compose.coinroutine.coins.presentation.CoinsListScreen
+import com.compose.coinroutine.core.navigation.Biometric
 import com.compose.coinroutine.core.navigation.Buy
 import com.compose.coinroutine.core.navigation.Coins
 import com.compose.coinroutine.core.navigation.Portfolio
@@ -28,8 +30,20 @@ fun App() {
         NavHost(
             navController = navController,
             modifier = Modifier.fillMaxSize(),
-            startDestination = Portfolio
+            startDestination = Biometric
         ) {
+
+            composable<Biometric> {
+                BiometricScreen(
+                    onSuccess = {
+                        navController.navigate(Portfolio) {
+                            popUpTo(Biometric) {
+                                inclusive = true
+                            }
+                        }
+                    }
+                )
+            }
 
             composable<Portfolio> {
                 PortfolioScreen(

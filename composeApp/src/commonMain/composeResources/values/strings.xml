@@ -25,4 +25,7 @@
 
     <string name="buy_now">Buy Now</string>
     <string name="sell_now">Sell Now</string>
+
+    <string name="biometric_not_available">Biometric authentication is not available on this device.</string>
+    <string name="login">Login</string>
 </resources>

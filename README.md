@@ -1,35 +1,103 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# CoinRoutine
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+A **Kotlin Multiplatform** cryptocurrency portfolio management app built with **Compose
+Multiplatform**, targeting Android and iOS.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## Features
 
-### Build and Run Android Application
+- **Biometric Authentication** — Fingerprint/Face ID login on both Android and iOS
+- **Coin Discovery** — Browse real-time cryptocurrency prices with 24-hour change percentages and
+  sparkline charts
+- **Portfolio Management** — Track your holdings, total value, cash balance, and performance (
+  profit/loss)
+- **Buy & Sell** — Purchase coins with available cash balance; sell holdings back to cash
+- **Persistent Storage** — Portfolio and balance data stored locally with Room
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+## Tech Stack
 
-### Build and Run iOS Application
+| Category             | Library / Framework                |
+|----------------------|------------------------------------|
+| Multiplatform        | Kotlin Multiplatform (2.3.21)      |
+| UI                   | Compose Multiplatform (1.10.3)     |
+| Networking           | Ktor Client (3.4.3)                |
+| Local Database       | Room (2.8.4) + SQLite (2.6.2)      |
+| Dependency Injection | Koin (4.2.1)                       |
+| Image Loading        | Coil (3.4.0)                       |
+| Serialization        | Kotlinx Serialization (1.11.0)     |
+| Date/Time            | Kotlinx DateTime (0.7.1)           |
+| Authentication       | AndroidX Biometric (1.4.0-alpha02) |
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## Architecture
 
----
+Clean Architecture with MVVM and Repository pattern:
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+```
+UI (Compose Screens)
+    ↓
+ViewModels (StateFlow)
+    ↓
+Use Cases (Business Logic)
+    ↓
+Repositories (Data Abstraction)
+    ↓
+Data Sources (Ktor API + Room DB)
+```
+
+Platform-specific code (biometric auth, HTTP engines) is handled via Kotlin `expect`/`actual`
+declarations.
+
+## Project Structure
+
+```
+composeApp/src/
+├── commonMain/       # Shared code (UI, ViewModels, Use Cases, Repositories)
+│   └── kotlin/com/compose/coinroutine/
+│       ├── biometric/    # Biometric auth screen & expect/actual interface
+│       ├── coins/        # Coin discovery feature
+│       ├── portfolio/    # Portfolio management feature
+│       ├── trade/        # Buy & Sell features
+│       └── core/         # Navigation, networking, theme, utilities
+├── androidMain/      # Android-specific implementations
+└── iosMain/          # iOS-specific implementations
+androidApp/           # Android entry point (Activity + Application)
+iosApp/               # iOS Xcode project
+```
+
+## API
+
+Uses the [Coinranking API](https://developers.coinranking.com/api) for live cryptocurrency data.
+
+Add your API key to `local.properties`:
+
+```properties
+API_KEY=your_coinranking_api_key_here
+```
+
+## Getting Started
+
+### Android
+
+Run from Android Studio or via terminal:
+
+```shell
+# macOS/Linux
+./gradlew :composeApp:assembleDebug
+
+# Windows
+.\gradlew.bat :composeApp:assembleDebug
+```
+
+### iOS
+
+Open `/iosApp` in Xcode and run, or use the run configuration in Android Studio / Fleet with the
+Kotlin Multiplatform plugin.
+
+## Screens
+
+| Screen         | Description                                                                  |
+|----------------|------------------------------------------------------------------------------|
+| **Biometric**  | Authentication gate — app entry point                                        |
+| **Portfolio**  | Dashboard showing total value, cash balance, and holdings                    |
+| **Coins List** | Browse coins with live prices and 24h change; long-press for sparkline chart |
+| **Buy**        | Enter quantity to purchase with balance validation                           |
+| **Sell**       | Sell owned holdings back to cash balance                                     |
